@@ -16,6 +16,20 @@ const cartTotalElement = document.getElementById('cart-total');
 const checkoutBtn = document.getElementById('checkout-btn');
 const clearCartBtn = document.getElementById('clear-cart-btn');
 
+// Функция для сохранения корзины в LocalStorage
+const saveCartToLocalStorage = () => {
+    localStorage.setItem('cart', JSON.stringify(cart));
+};
+
+// Функция для загрузки корзины из LocalStorage
+const loadCartFromLocalStorage = () => {
+    const savedCart = localStorage.getItem('cart');
+    if (savedCart) {
+        cart = JSON.parse(savedCart);
+        renderCart();
+    }
+};
+
 // 3. ФУНКЦИЯ ДЛЯ ДОБАВЛЕНИЯ ТОВАРА В КОРЗИНУ
 // Используем стрелочную функцию
 const addToCart = (productCard) => {
@@ -34,6 +48,7 @@ const addToCart = (productCard) => {
     
     // Добавляем товар в массив корзины
     cart.push(product);
+    saveCartToLocalStorage();
     
     // Выводим сообщение (для отладки)
     console.log('Товар добавлен:', product);
@@ -116,6 +131,7 @@ const updateTotalPrice = () => {
 const removeFromCart = (index) => {
     // Удаляем один элемент по индексу
     cart.splice(index, 1);
+    saveCartToLocalStorage();
     
     // Перерисовываем корзину
     renderCart();
@@ -135,6 +151,7 @@ checkoutBtn.addEventListener('click', () => {
         
         // Очищаем корзину
         cart = [];
+        saveCartToLocalStorage();
         
         // Перерисовываем корзину
         renderCart();
@@ -146,6 +163,7 @@ clearCartBtn.addEventListener('click', () => {
     if (cart.length > 0) {
         // Очищаем массив корзины
         cart = [];
+        saveCartToLocalStorage();
         
         // Перерисовываем корзину
         renderCart();
@@ -193,5 +211,5 @@ const loadCart = () => {
     }
 };
 
-// Загружаем сохраненную корзину при загрузке страницы
-loadCart();
+// Загружаем корзину при загрузке страницы
+loadCartFromLocalStorage();
