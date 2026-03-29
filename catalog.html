@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmetic Paradise - Каталог</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Центрирование каталога */
+        body {
+            max-width: 1200px;
+            margin: 20px auto !important;
+        }
+
+        .catalog-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            /* Центрирование */
+            margin: 20px 0;
+        }
+
+        .product-card {
+            flex: 0 0 300px;
+            /* Все карточки шириной 300px */
+            box-sizing: border-box;
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-card img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .product-card a {
+            color: rgb(156, 39, 176);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            display: block;
+            margin: 10px 0;
+            min-height: 50px;
+        }
+
+        .price {
+            color: rgb(244, 67, 54);
+            font-weight: bold;
+            font-size: 18px;
+            margin: 5px 0;
+        }
+
+        .empty-card {
+            flex: 0 0 300px;
+            visibility: hidden;
+            height: 0;
+            padding: 0;
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Меню сайта -->
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="catalog.html">Каталог косметики</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <hr>
+
+    <!-- Заголовок каталога -->
+    <h1>Каталог косметики</h1>
+
+    <!-- Фильтр по категориям -->
+    <div class="filter-section">
+        <h3>Фильтр по категориям</h3>
+        <select id="categoryFilter">
+            <option value="all">Все товары</option>
+            <option value="cream">Кремы</option>
+            <option value="serum">Сыворотки</option>
+            <option value="mask">Маски</option>
+            <option value="toner">Тоники</option>
+            <option value="oil">Масла</option>
+        </select>
+    </div>
+
+    <!-- Блок корзины -->
+    <div class="cart-section">
+        <h3>Корзина</h3>
+        <div id="cart-items">
+            <p>Корзина пуста</p>
+        </div>
+        <p id="cart-total">Итого: 0 руб.</p>
+        <button id="checkout-btn" class="cart-btn">Оплатить</button>
+        <button id="clear-cart-btn" class="cart-btn">Очистить корзину</button>
+    </div>
+
+    <!-- Карточки товаров в сетке Flexbox -->
+    <div class="catalog-grid">
+
+        <!-- Товар 1: Крем -->
+        <div class="product-card" data-category="cream" data-price="1590">
+            <img src="images/cream-small.jpg" alt="Увлажняющий крем">
+            <a href="cream.html"><b>Увлажняющий крем с гиалуроновой кислотой</b></a>
+            <p class="price">1590 руб.</p>
+            <button class="add-to-cart">Добавить в корзину</button>
+        </div>
+
+        <!-- Товар 2: Сыворотка -->
+        <div class="product-card" data-category="serum" data-price="1010">
+            <img src="images/serum-small.jpg" alt="Сыворотка для лица">
+            <a href="serum.html"><b>Сыворотка с витамином С 20%</b></a>
+            <p class="price">1010 руб.</p>
+            <button class="add-to-cart">Добавить в корзину</button>
+        </div>
+
+        <!-- Товар 3: Маска -->
+        <div class="product-card" data-category="mask" data-price="120">
+            <img src="images/mask-small.jpg" alt="Маска для лица">
+            <a href="mask.html"><b>Тканевая маска с коллагеном</b></a>
+            <p class="price">120 руб.</p>
+            <button class="add-to-cart">Добавить в корзину</button>
+        </div>
+
+        <!-- Товар 4: Тоник -->
+        <div class="product-card" data-category="toner" data-price="3014">
+            <img src="images/toner-small.jpg" alt="Тоник для лица">
+            <a href="toner.html"><b>Увлажняющий тоник с розой</b></a>
+            <p class="price">3014 руб.</p>
+            <button class="add-to-cart">Добавить в корзину</button>
+        </div>
+
+        <!-- Товар 5: Масло -->
+        <div class="product-card" data-category="oil" data-price="650">
+            <img src="images/oil-small.jpg" alt="Гидрофильное масло">
+            <a href="oil.html"><b>Гидрофильное масло для снятия макияжа</b></a>
+            <p class="price">650 руб.</p>
+            <button class="add-to-cart">Добавить в корзину</button>
+        </div>
+
+        <!-- Пустая карточка для выравнивания -->
+        <div class="empty-card"></div>
+
+    </div>
+
+    <hr>
+
+    <!-- Подвал -->
+    <footer>
+        <p>&copy; 2026 Cosmetic Paradise. Все права защищены.</p>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
